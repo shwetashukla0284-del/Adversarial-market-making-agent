@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yubi-market-maker"
+version = "1.0.0"
+description = "Deterministic, risk-limited market-making challenge simulator"
+requires-python = ">=3.12"
+dependencies = []
+readme = "README.md"
+
+[project.scripts]
+yubi-market-maker = "yubi_mm.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.yubi-market-maker]
+source = "src"
+tests = "tests"
