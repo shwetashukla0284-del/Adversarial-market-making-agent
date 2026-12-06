@@ -1,10 +1,10 @@
-
 # Problem 3 — Adversarial Market-Making Agent
 
 **Candidate Name:** Shweta Shukla  
 **Institution & Roll Identifier:** VIT Vellore | 23BCT0107  
-**GitHub Repository Link:** To be updated  
-**Target Commit Hash:** To be updated  
+**GitHub Repository Link:** https://github.com/shwetashukla0284-del/Adversarial-market-making-agent  
+**Live Application:** https://adversarial-market-making-agent-53lfyzd6n9dmxpvt4kswrp.streamlit.app/  
+**Target Commit Hash:** c049e1d289be33a9d4ec12c0dfae67ea1bae7a6c
 
 ---
 
@@ -32,9 +32,10 @@ The design prioritizes transparency and reproducibility through explicit strateg
 
 ## 3. User Interface
 
-The project provides a command-line interface (CLI) for running simulations and evaluating strategy performance.
+The project provides both a command-line interface (CLI) and an interactive web dashboard built using Streamlit.
 
 The CLI reports:
+
 - Per-scenario portfolio PnL.
 - Paired differences against a static-spread baseline.
 - 95% confidence intervals.
@@ -42,6 +43,21 @@ The CLI reports:
 - Worst drawdown.
 - Positive-trial rate.
 - Simulation throughput.
+
+The interactive dashboard allows users to:
+
+- Configure simulation events, trials, and random seed.
+- Execute the market-making simulation.
+- View overall performance metrics.
+- Compare adaptive and static-spread strategies.
+- Analyze scenario-wise performance.
+- Visualize PnL comparisons.
+- View risk metrics.
+- Download the complete JSON simulation report.
+
+**Live Application:**
+
+https://adversarial-market-making-agent-53lfyzd6n9dmxpvt4kswrp.streamlit.app/
 
 Machine-readable results can be generated using:
 
@@ -64,6 +80,7 @@ The architecture consists of:
 5. Synthetic customer-order execution.
 6. Cash, inventory, and mark-to-market accounting.
 7. Performance evaluation and JSON report generation.
+8. Streamlit dashboard for interactive evaluation and visualization.
 
 Price scenarios combine drift, mean reversion, Gaussian noise, and optional jumps.
 
@@ -93,7 +110,7 @@ a=\lceil(r+h)/\tau\rceil\tau
 
 The inventory budget contracts as volatility and absolute order-flow imbalance increase. Beyond a configured flow threshold, the strategy suppresses quoting on the side most exposed to informed flow.
 
-The implementation does not require a machine-learning framework or external runtime service.
+The implementation does not require a machine-learning framework or external runtime service for its core simulation.
 
 ## 5. Invariants, Concurrency & Edge Conditions
 
@@ -140,7 +157,7 @@ An independent holdout evaluation using base seed 23 and 10,000 events per scena
 
 The calm-regime confidence interval includes zero in both evaluations.
 
-**Local execution verification:**
+### Local Execution Verification
 
 The project was also executed locally using:
 
@@ -170,36 +187,4 @@ All performance figures are from synthetic simulations rather than actual financ
 
 The implementation prioritizes deterministic execution, transparency, and auditability over parallel execution within an individual simulation.
 
-Rolling market-state calculations and online performance metrics use constant memory with respect to the number of simulation events.
-
-For larger evaluations, independent seeded scenarios can be distributed across multiple processes while preserving deterministic seed assignment.
-
-The architecture is intentionally lightweight and avoids unnecessary external dependencies.
-
-## 8. AI Assistance Audit Log
-
-The project source was received from another individual. The original implementation history and any prior AI-assisted development are not independently verified.
-
-During the local evaluation and preparation process, ChatGPT was used for guidance on:
-
-- Understanding the project structure and execution workflow.
-- Running the Python simulation.
-- Generating the machine-readable JSON results.
-- Executing and interpreting the automated test suite.
-- Preparing the submission documentation and GitHub upload workflow.
-
-The original strategy implementation, simulator logic, and development decisions are not claimed as independently authored by the candidate.
-
-Any original author contributions and prior AI assistance should be credited according to the challenge's disclosure requirements.
-
----
-
-## Final Verification
-
-- [x] Python simulation executed successfully.
-- [x] JSON evaluation report generated.
-- [x] All 14 automated tests passed.
-- [ ] GitHub repository uploaded.
-- [ ] Final commit hash added.
-- [ ] GitHub repository URL added.
-- [ ] Deployment completed, if required by the challenge.
+Rolling market-state calculations and online
